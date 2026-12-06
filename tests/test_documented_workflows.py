@@ -464,7 +464,7 @@ class DocumentedWorkflowTests(unittest.TestCase):
         self.assertEqual(variant_run.threads, 8)
 
     def test_post_ont_guide_supports_mixed_and_legacy_classifier_projects(self):
-        from oncotracer_cli.reference_bundle import _files, reference_paths
+        from tests.test_hg38_setup import fake_build
         from oncotracer_cli.runtime import render_flat_yaml
         from oncotracer_cli.setup import EXECUTABLES, RESOURCE_FLAGS, RESOURCE_FILES
         from tests.test_native_methylation import Fixture
@@ -516,10 +516,7 @@ class DocumentedWorkflowTests(unittest.TestCase):
             bam.parent.mkdir()
             bam.write_bytes(b"synthetic BAM path fixture; never processed")
             reference = base / "prepared reference"
-            for name in _files():
-                asset = reference_paths(reference)[0] / name
-                asset.parent.mkdir(parents=True, exist_ok=True)
-                asset.write_bytes(b"synthetic reference path fixture; never processed")
+            fake_build(reference)
             resources = {}
             for classifier in ("marlin", "sturgeon"):
                 directory = base / "resources" / classifier

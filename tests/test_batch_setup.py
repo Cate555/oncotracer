@@ -69,7 +69,7 @@ class BatchSetupTests(unittest.TestCase):
                     with self.subTest(mode=mode, owned=owned, direct=direct), tempfile.TemporaryDirectory() as temporary:
                         base = Path(temporary)
                         reference = base / "shared reference"
-                        build = test_hg38_setup.Hg38SetupTests().fake_build(reference, owned=owned)
+                        build = test_hg38_setup.fake_build(reference, owned=owned)
                         before = {p.relative_to(reference): p.read_bytes() for p in reference.rglob("*") if p.is_file()}
                         code, output = self.cli(*self.fixture(base, mode), "--hg38_build", str(build if direct else reference))
                         self.assertEqual(code, 0, output)

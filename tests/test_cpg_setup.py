@@ -15,7 +15,7 @@ from unittest.mock import patch
 from oncotracer_cli.cli import parse_arguments
 from oncotracer_cli.cpg_setup import prepare_cpg_setup
 from oncotracer_cli.engine import parse_ont_samples
-from oncotracer_cli.reference_bundle import _files, reference_paths
+from tests.test_hg38_setup import fake_build
 from oncotracer_cli.runtime import OncoTracerError, load_flat_yaml, render_flat_yaml
 from oncotracer_cli.setup import command_setup
 from oncotracer_cli.web import WebState
@@ -39,10 +39,7 @@ class CpgSetupTests(unittest.TestCase):
             with gzip.open(folder / "reads.fastq.gz", "wt") as handle:
                 handle.write(f"@read-{index}\nACGT\n+\nIIII\n")
         self.reference = self.project / "reference"
-        for name in _files():
-            asset = reference_paths(self.reference)[0] / name
-            asset.parent.mkdir(parents=True, exist_ok=True)
-            asset.write_bytes(b"synthetic path fixture; never processed")
+        fake_build(self.reference)
         self.config = {"mode": "ont", "ont_folder": str(self.reads),
                        "ont_barcodes": "barcode01,barcode02", "ont_sample_names": "saved_A,saved_B",
                        "ont_normal_folder": str(self.reads), "ont_normal_barcodes": "barcode03",

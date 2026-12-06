@@ -13,6 +13,21 @@ from oncotracer_cli.runtime import OncoTracerError, load_flat_yaml, render_flat_
 from tests import test_reference_bundle, test_reference_storage_safety
 
 
+def fake_build(root, *, owned=False, omit=()):
+    target = bundle.reference_paths(root)[int(owned)]
+    for name in bundle._files():
+        if name in omit:
+            continue
+        path = target / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"fixture for path validation only")
+    for kind in ("bwa", "minimap2"):
+        lock, _ = bundle.engine._reference_state_paths(target, kind)
+        lock.parent.mkdir(parents=True, exist_ok=True)
+        lock.touch()
+    return target
+
+
 class Hg38SetupTests(unittest.TestCase):
     def setUp(self):
         # These tests isolate reference ownership/transfer behaviour; startup
@@ -40,20 +55,6 @@ class Hg38SetupTests(unittest.TestCase):
         code, output = self.command(*args, *flags)
         return project / "config/run.yml", code, output
 
-    def fake_build(self, root, *, owned=False, omit=()):
-        target = bundle.reference_paths(root)[int(owned)]
-        for name in bundle._files():
-            if name in omit:
-                continue
-            path = target / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(b"fixture for path validation only")
-        for kind in ("bwa", "minimap2"):
-            lock, _ = bundle.engine._reference_state_paths(target, kind)
-            lock.parent.mkdir(parents=True, exist_ok=True)
-            lock.touch()
-        return target
-
     def test_bare_and_omitted_flag_defer_download_until_run(self):
         for mode in ("illumina", "ont"):
             for flags in ((), ("--hg38_build",)):
@@ -78,7 +79,7 @@ class Hg38SetupTests(unittest.TestCase):
                     with self.subTest(mode=mode, owned=owned, direct=direct), tempfile.TemporaryDirectory() as temporary:
                         base = Path(temporary)
                         parent = base / "shared hg38"
-                        build = self.fake_build(parent, owned=owned)
+                        build = fake_build(parent, owned=owned)
                         before = {p.relative_to(parent): p.read_bytes() for p in parent.rglob("*") if p.is_file()}
                         path, code, output = self.setup(base, mode=mode, flags=("--hg38_build", str(build if direct else parent)))
                         self.assertEqual(code, 0, output)
@@ -214,7 +215,7 @@ class Hg38SetupTests(unittest.TestCase):
                 elif kind == "fasta":
                     source.write_text(">chr1\nACGT\n")
                 elif kind == "wrong-platform":
-                    self.fake_build(source, omit=("genome.fa.map-ont.mmi",))
+                    fake_build(source, omit=("genome.fa.map-ont.mmi",))
                 path, code, output = self.setup(base, mode="ont", flags=("--hg38_build", str(source)))
                 self.assertEqual(code, 2, output)
                 self.assertIn("--hg38_build", output)
