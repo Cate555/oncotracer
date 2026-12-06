@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "description": "Preserve the source fingerprints for the recorded tutorials across the 6.3.1 patch.",
+  "recorded_commit": "1ac75495cea50c2fcbc39e5d50f92aa8308e7584",
+  "files": {
+    "docs/assets/setup-demo/index.html": {
+      "recorded_sha256": "0ef90026ff1e8c3c7b1aa9263e36fa8fe17e7b727c6a40b4b97fb94b1ee4c35e",
+      "current_sha256": "fb3c850efe0330e99949dcf0dd30aa1bb5cd04030a5792f96bd914894ce933ed",
+      "changes": [
+        {
+          "start": 87473,
+          "end": 87500,
+          "current": "const demoVersion='6.3.1';\n",
+          "recorded": "const demoVersion='6.3.0';\n"
+        }
+      ]
+    },
+    "oncotracer_cli/cli.py": {
+      "recorded_sha256": "0c8584cf2e979b2bba2bafb3ec024a59c41395ba85be7023f64b47eca9e5dd5e",
+      "current_sha256": "0a6e1c48430600452a9ae2f3d1573a7220e84679750d9e1e6aaa201d492dec24",
+      "changes": [
+        {
+          "start": 1667,
+          "end": 1715,
+          "current": "DEFAULT_IMAGE = \"carlosfarkas/oncotracer:6.3.1\"\n",
+          "recorded": "DEFAULT_IMAGE = \"carlosfarkas/oncotracer:6.3.0\"\n"
+        }
+      ]
+    },
+    "oncotracer_cli/setup.py": {
+      "recorded_sha256": "22d0992fc63d7c08250e8f7f06dd4b29c151610bd29a5dbc78e47ef393d739d7",
+      "current_sha256": "fa9c467ac8714d357c5583c312d789fb27a90ee57b197293b02af5471cbb4106",
+      "changes": [
+        {
+          "start": 8183,
+          "end": 8288,
+          "current": "    from .reference_bundle import INDEX_FILES, MANIFESTS, reference_paths, validate_external_reader_lock\n",
+          "recorded": "    from .reference_bundle import INDEX_FILES, MANIFESTS, reference_paths\n"
+        },
+        {
+          "start": 9501,
+          "end": 9547,
+          "current": "    validate_external_reader_lock(path, mode)\n",
+          "recorded": ""
+        }
+      ]
+    }
+  }
+}

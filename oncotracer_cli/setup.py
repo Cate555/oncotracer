@@ -189,7 +189,7 @@ def _render_config(values: dict[str, object]) -> str:
 
 def _existing_hg38_parent(path: Path, mode: str) -> Path:
     """Accept an OncoTracer reference parent or its actual hg38 build folder."""
-    from .reference_bundle import INDEX_FILES, MANIFESTS, reference_paths
+    from .reference_bundle import INDEX_FILES, MANIFESTS, reference_paths, validate_external_reader_lock
 
     path = require_directory(
         path,
@@ -223,6 +223,7 @@ def _existing_hg38_parent(path: Path, mode: str) -> Path:
             f"missing {', '.join(missing)}. Supply a compatible OncoTracer reference, "
             "or omit PATH to download one."
         )
+    validate_external_reader_lock(path, mode)
     return path
 
 

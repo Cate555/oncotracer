@@ -48,6 +48,10 @@ class Hg38SetupTests(unittest.TestCase):
             path = target / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(b"fixture for path validation only")
+        for kind in ("bwa", "minimap2"):
+            lock, _ = bundle.engine._reference_state_paths(target, kind)
+            lock.parent.mkdir(parents=True, exist_ok=True)
+            lock.touch()
         return target
 
     def test_bare_and_omitted_flag_defer_download_until_run(self):

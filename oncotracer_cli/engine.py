@@ -3631,6 +3631,8 @@ def _validate_native_dry_run(
     threads: int,
     methylation_request: MethylationRequest | None,
 ) -> None:
+    from .reference_bundle import validate_external_reader_lock
+    validate_external_reader_lock(lpwgs_root, mode)
     plan: dict[str, object] = {
         "schema": "oncotracer-native-dry-run-v1",
         "oncotracer_version": __version__,

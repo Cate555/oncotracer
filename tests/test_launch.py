@@ -70,6 +70,62 @@ class LaunchTests(unittest.TestCase):
         config.write_text(config.read_text()+'# edited\n')
         with self.assertRaisesRegex(OncoTracerError,'edited'):project_plan(args)
 
+    def test_no_change_resume_preserves_managed_yaml_and_repeated_launch(self):
+        from oncotracer_cli.project_resume import resume_project
+        args = self.args('--analysis', 'cna')
+        config = write_project(args, project_plan(args), {})
+        original = config.read_bytes()
+        for _ in range(2):
+            result = resume_project(config.parent.parent, backend='docker', image=args.image)
+            self.assertIsNone(result['backup'])
+            self.assertEqual(config.read_bytes(), original)
+            self.assertTrue(project_plan(args)['resume'])
+
+    def test_prior_resume_format_requires_matching_receipt_and_original_values(self):
+        from oncotracer_cli.setup import _render_config
+        from oncotracer_cli.runtime import sha256_file
+        args = self.args('--analysis', 'cna')
+        config = write_project(args, project_plan(args), {})
+        values = load_flat_yaml(config)
+        config.write_text(_render_config(values))
+        receipt_path = config.with_name('resume.json')
+        def record():
+            receipt_path.write_text(json.dumps({
+                'schema': 'oncotracer-project-resume-v1', 'project': str(config.parent.parent),
+                'config_sha256': sha256_file(config)}))
+        with self.assertRaisesRegex(OncoTracerError, 'edited'):
+            project_plan(args)
+        record()
+        self.assertTrue(project_plan(args)['resume'])
+        config.write_text(config.read_text() + '# user edit\n')
+        record()
+        with self.assertRaisesRegex(OncoTracerError, 'edited'):
+            project_plan(args)
+        config.write_text(_render_config(dict(values, threads=values['threads'] + 1)))
+        record()
+        with self.assertRaisesRegex(OncoTracerError, 'edited'):
+            project_plan(args)
+
+    def test_external_reference_lock_preflight_is_read_only_and_platform_specific(self):
+        from oncotracer_cli import reference_bundle
+        from oncotracer_cli.engine import _reference_state_paths
+        args = self.args('--analysis', 'cna')
+        parent = self.root / 'cache/reference'
+        external, _ = reference_bundle.reference_paths(parent)
+        lock, _ = _reference_state_paths(external, 'minimap2')
+        lock.parent.mkdir(parents=True)
+        with self.assertRaisesRegex(OncoTracerError, 'external hg38 reference lock'):
+            project_plan(args)
+        self.assertFalse(lock.exists())
+        lock.touch()
+        self.assertFalse(project_plan(args)['resume'])
+        with self.assertRaisesRegex(OncoTracerError, 'bwa-index.lock'):
+            reference_bundle.validate_external_reader_lock(parent, 'illumina')
+        lock.unlink()
+        lock.symlink_to(self.table)
+        with self.assertRaises(OncoTracerError):
+            project_plan(args)
+
     def test_repeat_refuses_changed_derived_table(self):
         args=self.args('--analysis','cna');write_project(args,project_plan(args),{})
         table=self.root/'project/config/samples.csv';table.write_text(table.read_text().replace('tumor','normal'))

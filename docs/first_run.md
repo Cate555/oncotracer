@@ -30,7 +30,7 @@ not install or reconfigure them.
 ```bash
 python3 -m venv oncotracer-env
 source oncotracer-env/bin/activate
-python -m pip install "https://github.com/cfarkas/oncotracer/releases/download/v6.3.0/oncotracer-6.3.0-py3-none-any.whl"
+python -m pip install "https://github.com/cfarkas/oncotracer/releases/download/v6.3.1/oncotracer-6.3.1-py3-none-any.whl"
 oncotracer interactive --backend docker
 ```
 

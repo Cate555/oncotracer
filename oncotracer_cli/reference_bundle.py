@@ -581,6 +581,24 @@ def reference_paths(lpwgs_root: Path) -> tuple[Path, Path]:
     )
 
 
+def validate_external_reader_lock(lpwgs_root: Path, mode: str) -> None:
+    """Check the selected external index without creating locks or touching an owned cache."""
+    external, _ = reference_paths(lpwgs_root)
+    if not os.path.lexists(external):
+        return
+    kind = "bwa" if mode == "illumina" else "minimap2"
+    lock, _ = engine._reference_state_paths(external, kind)
+    try:
+        for directory in (external, lock.parent.parent, lock.parent):
+            engine._require_physical_directory(directory, "external reference directory")
+        engine._require_physical_file(lock, "external hg38 reference lock", nonempty=False)
+    except OncoTracerError as error:
+        raise OncoTracerError(
+            f"{error}. Copy the complete reference including its .oncotracer/locks directory, "
+            "or import the verified hg38 reference bundle."
+        ) from error
+
+
 def reference_is_present(lpwgs_root: Path) -> bool:
     """Presence only: the engine still validates hashes and tool compatibility.
 

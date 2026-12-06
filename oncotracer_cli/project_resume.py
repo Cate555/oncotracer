@@ -194,6 +194,7 @@ def resume_project(value, *, backend=None, image=None, resources=None, variant_o
         stack.enter_context(configuration_lock(project / "config", exclusive=True, directory=True))
         stack.enter_context(configuration_lock(config_path, exclusive=True))
         config = load_flat_yaml(config_path)
+        original_config = dict(config)
         output = project / "results"
         if output.is_symlink():
             raise OncoTracerError("Project results must not be a symlink")
@@ -265,7 +266,12 @@ def resume_project(value, *, backend=None, image=None, resources=None, variant_o
             updated.update(variant_options)
         if updated.get('run_variants'):
             updated['variant_monte_carlo_linkage'] = False
-        changes = {"run.yml": _render_config(updated)}
+        # Preserve the fingerprint of a generated project on a no-change resume.
+        if recovered is None and updated == original_config:
+            yaml_text = config_path.read_bytes().decode("utf-8")
+        else:
+            yaml_text = _render_config(updated)
+        changes = {"run.yml": yaml_text}
         for name in ("samplesheet.csv", "sample_metadata.csv", "methylation_assignments.tsv"):
             file = project / "config" / name
             if recovered and (recovered.parent / name).is_file():
