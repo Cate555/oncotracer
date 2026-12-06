@@ -13,7 +13,7 @@ from oncotracer_cli.runtime import OncoTracerError, load_flat_yaml, render_flat_
 from tests import test_reference_bundle, test_reference_storage_safety
 
 
-def fake_build(root, *, owned=False, omit=()):
+def fake_build(root, *, owned=False, omit=(), lock_kinds=("bwa", "minimap2")):
     target = bundle.reference_paths(root)[int(owned)]
     for name in bundle._files():
         if name in omit:
@@ -21,7 +21,7 @@ def fake_build(root, *, owned=False, omit=()):
         path = target / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(b"fixture for path validation only")
-    for kind in ("bwa", "minimap2"):
+    for kind in lock_kinds:
         lock, _ = bundle.engine._reference_state_paths(target, kind)
         lock.parent.mkdir(parents=True, exist_ok=True)
         lock.touch()
@@ -94,14 +94,12 @@ class Hg38SetupTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as temporary:
             parent = Path(temporary)
-            build = fake_build(parent)
-            for name in bundle.INDEX_FILES['minimap2']:
-                (build / name).unlink()
-            self.assertEqual(_existing_hg38_parent(parent, 'ont', methylation_only=True), parent)
-            lock, _ = bundle.engine._reference_state_paths(build, 'bwa')
-            lock.unlink()
+            build = fake_build(parent, omit=bundle.INDEX_FILES['minimap2'], lock_kinds=('minimap2',))
             with self.assertRaisesRegex(OncoTracerError, 'bwa-index.lock'):
                 _existing_hg38_parent(parent, 'ont', methylation_only=True)
+            lock, _ = bundle.engine._reference_state_paths(build, 'bwa')
+            lock.touch()
+            self.assertEqual(_existing_hg38_parent(parent, 'ont', methylation_only=True), parent)
 
     def test_local_build_is_deferred_until_run(self):
         for mode in ("illumina", "ont"):

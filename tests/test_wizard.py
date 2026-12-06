@@ -360,7 +360,7 @@ class WizardTests(unittest.TestCase):
             run.assert_not_called()
 
     def test_reference_choices_remain_deferred_and_preserve_prepared_files(self):
-        from tests.test_hg38_setup import Hg38SetupTests
+        from tests.test_hg38_setup import fake_build
         for mode in ("illumina", "ont"):
             for choice in ("reuse", "build"):
                 with self.subTest(mode=mode, choice=choice), tempfile.TemporaryDirectory() as directory:
@@ -373,7 +373,7 @@ class WizardTests(unittest.TestCase):
                         self.fastq(reads / "fastq_pass/barcode01/reads.fastq.gz")
                         name = "barcode01"
                     reference = root / "shared reference"
-                    build = Hg38SetupTests().fake_build(reference)
+                    build = fake_build(reference)
                     before = {p: p.read_bytes() for p in build.rglob("*") if p.is_file()}
                     code, output, _, run = self.invoke(
                         "setup", "--terminal", "--mode", mode, "--project", str(root / "project"),

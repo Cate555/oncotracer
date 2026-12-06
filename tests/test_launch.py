@@ -116,15 +116,14 @@ class LaunchTests(unittest.TestCase):
         shared = self.root / 'shared-build'
         lock, _ = _reference_state_paths(shared, 'bwa')
         lock.parent.mkdir(parents=True)
-        lock.touch()
         link.symlink_to(shared, target_is_directory=True)
 
+        with self.assertRaisesRegex(OncoTracerError, 'bwa-index.lock'):
+            project_plan(self.args('--analysis', 'methylation'))
+        lock.touch()
         self.assertFalse(project_plan(self.args('--analysis', 'methylation'))['resume'])
         with self.assertRaisesRegex(OncoTracerError, 'minimap2-index.lock'):
             project_plan(self.args('--analysis', 'cna'))
-        lock.unlink()
-        with self.assertRaisesRegex(OncoTracerError, 'bwa-index.lock'):
-            project_plan(self.args('--analysis', 'methylation'))
 
     def test_external_reference_lock_preflight_is_read_only_and_platform_specific(self):
         from oncotracer_cli import reference_bundle
@@ -141,10 +140,10 @@ class LaunchTests(unittest.TestCase):
         self.assertFalse(project_plan(args)['resume'])
         with self.assertRaisesRegex(OncoTracerError, 'bwa-index.lock'):
             reference_bundle.validate_external_reader_lock(parent, 'illumina')
-        lock.unlink()
-        lock.symlink_to(self.table)
+        bwa_lock, _ = _reference_state_paths(external, 'bwa')
+        bwa_lock.symlink_to(self.table)
         with self.assertRaises(OncoTracerError):
-            project_plan(args)
+            reference_bundle.validate_external_reader_lock(parent, 'illumina')
 
     def test_repeat_refuses_changed_derived_table(self):
         args=self.args('--analysis','cna');write_project(args,project_plan(args),{})
