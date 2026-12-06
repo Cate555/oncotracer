@@ -581,12 +581,16 @@ def reference_paths(lpwgs_root: Path) -> tuple[Path, Path]:
     )
 
 
-def validate_external_reader_lock(lpwgs_root: Path, mode: str) -> None:
-    """Check the selected external index without creating locks or touching an owned cache."""
-    external, _ = reference_paths(lpwgs_root)
-    if not os.path.lexists(external):
+def validate_external_reader_lock(lpwgs_root: Path, mode: str, *, methylation_only: bool = False) -> None:
+    """Validate the same base FASTA lease that prepare_reference will acquire."""
+    requested, _ = reference_paths(lpwgs_root)
+    if not os.path.lexists(requested):
         return
-    kind = "bwa" if mode == "illumina" else "minimap2"
+    try:
+        external = requested.resolve(strict=True)
+    except (OSError, RuntimeError) as error:
+        raise OncoTracerError(f"cannot resolve external hg38 reference: {requested}") from error
+    kind = "minimap2" if mode == "ont" and not methylation_only else "bwa"
     lock, _ = engine._reference_state_paths(external, kind)
     try:
         for directory in (external, lock.parent.parent, lock.parent):

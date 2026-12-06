@@ -187,7 +187,7 @@ def _render_config(values: dict[str, object]) -> str:
     return "".join(blocks)
 
 
-def _existing_hg38_parent(path: Path, mode: str) -> Path:
+def _existing_hg38_parent(path: Path, mode: str, *, methylation_only: bool = False) -> Path:
     """Accept an OncoTracer reference parent or its actual hg38 build folder."""
     from .reference_bundle import INDEX_FILES, MANIFESTS, reference_paths, validate_external_reader_lock
 
@@ -209,10 +209,9 @@ def _existing_hg38_parent(path: Path, mode: str) -> Path:
         candidates[0],
     )
     kind = "bwa" if mode == "illumina" else "minimap2"
-    required = (
-        "genome.fa", "genome.fa.fai", "genome.dict",
-        *INDEX_FILES[kind], MANIFESTS[kind],
-    )
+    required = ["genome.fa", "genome.fa.fai", "genome.dict"]
+    if not methylation_only:
+        required.extend((*INDEX_FILES[kind], MANIFESTS[kind]))
     missing = [
         name for name in required
         if not (reference / name).is_file() or not (reference / name).stat().st_size
@@ -223,7 +222,7 @@ def _existing_hg38_parent(path: Path, mode: str) -> Path:
             f"missing {', '.join(missing)}. Supply a compatible OncoTracer reference, "
             "or omit PATH to download one."
         )
-    validate_external_reader_lock(path, mode)
+    validate_external_reader_lock(path, mode, methylation_only=methylation_only)
     return path
 
 
@@ -726,7 +725,7 @@ def _command_setup(args: argparse.Namespace) -> int:
             f"--hg38_build must be a directory, not a FASTA or index file: {reference_root}"
         )
     if args.hg38_build:
-        reference_root = _existing_hg38_parent(reference_root, mode)
+        reference_root = _existing_hg38_parent(reference_root, mode, methylation_only=analysis == "methylation")
     values: dict[str, object] = {
         "mode": mode,
         "lpwgs_root": str(reference_root),

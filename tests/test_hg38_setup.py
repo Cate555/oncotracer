@@ -88,6 +88,21 @@ class Hg38SetupTests(unittest.TestCase):
                         self.assertFalse(config["hg38_auto_download"])
                         self.assertEqual(before, {p.relative_to(parent): p.read_bytes() for p in parent.rglob("*") if p.is_file()})
 
+    def test_methylation_only_setup_validates_the_fasta_lease_without_an_aligner_index(self):
+        from oncotracer_cli.setup import _existing_hg38_parent
+        from oncotracer_cli.runtime import OncoTracerError
+
+        with tempfile.TemporaryDirectory() as temporary:
+            parent = Path(temporary)
+            build = fake_build(parent)
+            for name in bundle.INDEX_FILES['minimap2']:
+                (build / name).unlink()
+            self.assertEqual(_existing_hg38_parent(parent, 'ont', methylation_only=True), parent)
+            lock, _ = bundle.engine._reference_state_paths(build, 'bwa')
+            lock.unlink()
+            with self.assertRaisesRegex(OncoTracerError, 'bwa-index.lock'):
+                _existing_hg38_parent(parent, 'ont', methylation_only=True)
+
     def test_local_build_is_deferred_until_run(self):
         for mode in ("illumina", "ont"):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temporary:

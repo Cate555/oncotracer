@@ -106,6 +106,26 @@ class LaunchTests(unittest.TestCase):
         with self.assertRaisesRegex(OncoTracerError, 'edited'):
             project_plan(args)
 
+    def test_linked_reference_and_methylation_only_use_the_native_fasta_lease(self):
+        from oncotracer_cli import reference_bundle
+        from oncotracer_cli.engine import _reference_state_paths
+
+        parent = self.root / 'cache/reference'
+        link, _ = reference_bundle.reference_paths(parent)
+        link.parent.mkdir(parents=True)
+        shared = self.root / 'shared-build'
+        lock, _ = _reference_state_paths(shared, 'bwa')
+        lock.parent.mkdir(parents=True)
+        lock.touch()
+        link.symlink_to(shared, target_is_directory=True)
+
+        self.assertFalse(project_plan(self.args('--analysis', 'methylation'))['resume'])
+        with self.assertRaisesRegex(OncoTracerError, 'minimap2-index.lock'):
+            project_plan(self.args('--analysis', 'cna'))
+        lock.unlink()
+        with self.assertRaisesRegex(OncoTracerError, 'bwa-index.lock'):
+            project_plan(self.args('--analysis', 'methylation'))
+
     def test_external_reference_lock_preflight_is_read_only_and_platform_specific(self):
         from oncotracer_cli import reference_bundle
         from oncotracer_cli.engine import _reference_state_paths

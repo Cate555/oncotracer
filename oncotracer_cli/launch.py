@@ -119,7 +119,7 @@ def project_plan(args):
             if path==cache or cache in path.parents or (path.is_dir() and path in cache.parents):
                 raise OncoTracerError('The shared cache must be separate from input files and library folders: '+str(path))
     from .reference_bundle import validate_external_reader_lock
-    validate_external_reader_lock(cache / "reference", mode)
+    validate_external_reader_lock(cache / "reference", mode, methylation_only=args.analysis == "methylation")
     request = _request(args,samples,source,cache)
     receipt = project/'config/launch.json'
     if receipt.exists():

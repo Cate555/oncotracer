@@ -29,19 +29,37 @@
     },
     "oncotracer_cli/setup.py": {
       "recorded_sha256": "22d0992fc63d7c08250e8f7f06dd4b29c151610bd29a5dbc78e47ef393d739d7",
-      "current_sha256": "fa9c467ac8714d357c5583c312d789fb27a90ee57b197293b02af5471cbb4106",
+      "current_sha256": "18037888d9ca6eb70a1d79651b7af1b015157a47d0878c5c2dba7262eceee104",
       "changes": [
         {
-          "start": 8183,
-          "end": 8288,
+          "start": 8044,
+          "end": 8137,
+          "current": "def _existing_hg38_parent(path: Path, mode: str, *, methylation_only: bool = False) -> Path:\n",
+          "recorded": "def _existing_hg38_parent(path: Path, mode: str) -> Path:\n"
+        },
+        {
+          "start": 8218,
+          "end": 8323,
           "current": "    from .reference_bundle import INDEX_FILES, MANIFESTS, reference_paths, validate_external_reader_lock\n",
           "recorded": "    from .reference_bundle import INDEX_FILES, MANIFESTS, reference_paths\n"
         },
         {
-          "start": 9501,
-          "end": 9547,
-          "current": "    validate_external_reader_lock(path, mode)\n",
+          "start": 8996,
+          "end": 9149,
+          "current": "    required = [\"genome.fa\", \"genome.fa.fai\", \"genome.dict\"]\n    if not methylation_only:\n        required.extend((*INDEX_FILES[kind], MANIFESTS[kind]))\n",
+          "recorded": "    required = (\n        \"genome.fa\", \"genome.fa.fai\", \"genome.dict\",\n        *INDEX_FILES[kind], MANIFESTS[kind],\n    )\n"
+        },
+        {
+          "start": 9568,
+          "end": 9649,
+          "current": "    validate_external_reader_lock(path, mode, methylation_only=methylation_only)\n",
           "recorded": ""
+        },
+        {
+          "start": 38109,
+          "end": 38222,
+          "current": "        reference_root = _existing_hg38_parent(reference_root, mode, methylation_only=analysis == \"methylation\")\n",
+          "recorded": "        reference_root = _existing_hg38_parent(reference_root, mode)\n"
         }
       ]
     }

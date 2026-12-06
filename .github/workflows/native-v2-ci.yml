@@ -55,11 +55,14 @@ jobs:
           # Bypass the hosted runner's EC2 mirror chain, which can stall before tests.
           # Keep these settings for Playwright's later apt dependency installation.
           APT_SOURCES="$RUNNER_TEMP/oncotracer-ubuntu.list"
-          cat > "$APT_SOURCES" <<'SOURCES'
-          deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
-          deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
-          deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse
+          write_sources() {
+            cat > "$APT_SOURCES" <<SOURCES
+          deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://$1/ubuntu noble main restricted universe multiverse
+          deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://$1/ubuntu noble-updates main restricted universe multiverse
+          deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://$2/ubuntu noble-security main restricted universe multiverse
           SOURCES
+          }
+          write_sources azure.archive.ubuntu.com azure.archive.ubuntu.com
           sudo -n tee /etc/apt/apt.conf.d/99oncotracer-ci >/dev/null <<APT
           Dir::Etc::sourcelist "$APT_SOURCES";
           Dir::Etc::sourceparts "-";
@@ -69,7 +72,10 @@ jobs:
           DPkg::Lock::Timeout "60";
           APT::Update::Error-Mode "any";
           APT
-          sudo -n timeout --signal=TERM --kill-after=30s 8m apt-get update
+          if ! sudo -n timeout --signal=TERM --kill-after=30s 4m apt-get update; then
+            write_sources archive.ubuntu.com security.ubuntu.com
+            sudo -n timeout --signal=TERM --kill-after=30s 6m apt-get update
+          fi
           sudo -n env DEBIAN_FRONTEND=noninteractive \
             timeout --signal=TERM --kill-after=30s 12m \
             apt-get install -y --no-install-recommends r-base-core parallel bcftools samtools

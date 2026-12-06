@@ -39,6 +39,7 @@ set -eu
 printf '%s\n' "$*" >> "$CI_INSTALL_TEST_ROOT/apt.calls"
 if [[ "$1" == update ]]; then
   if [[ "${CI_INSTALL_TEST_STALL:-0}" == 1 ]]; then exec sleep 10; fi
+  if [[ "${CI_INSTALL_TEST_PRIMARY_DOWN:-0}" == 1 ]] && grep -q azure.archive "$RUNNER_TEMP/oncotracer-ubuntu.list"; then exit 100; fi
   exit "${CI_INSTALL_TEST_UPDATE_EXIT:-0}"
 fi
 [[ "${DEBIAN_FRONTEND:-}" == noninteractive ]] || exit 93
@@ -84,7 +85,16 @@ exit "${CI_INSTALL_TEST_INSTALL_EXIT:-0}"
     def test_failed_update_never_installs_from_stale_indexes(self) -> None:
         result = self.run_install(CI_INSTALL_TEST_UPDATE_EXIT='100')
         self.assertEqual(result.returncode, 100, result.stderr)
-        self.assertEqual(self.calls(), ['update'])
+        self.assertEqual(self.calls(), ['update', 'update'])
+
+    def test_unavailable_primary_uses_signed_archive_before_install(self) -> None:
+        result = self.run_install(CI_INSTALL_TEST_PRIMARY_DOWN='1')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.calls()[:2], ['update', 'update'])
+        self.assertTrue(self.calls()[2].startswith('install '))
+        sources = (self.root / 'oncotracer-ubuntu.list').read_text().splitlines()
+        self.assertTrue(all('signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg' in line for line in sources))
+        self.assertIn('https://security.ubuntu.com/ubuntu noble-security', sources[-1])
 
     def test_failed_package_install_is_not_ignored(self) -> None:
         result = self.run_install(CI_INSTALL_TEST_INSTALL_EXIT='100')
@@ -92,11 +102,11 @@ exit "${CI_INSTALL_TEST_INSTALL_EXIT:-0}"
 
     def test_stalled_update_is_terminated_before_install(self) -> None:
         # Run the actual timeout command with a short test deadline.
-        script = self.install.replace('8m apt-get update', '0.1s apt-get update')
+        script = self.install.replace('4m apt-get update', '0.1s apt-get update').replace('6m apt-get update', '0.1s apt-get update')
         self.assertNotEqual(script, self.install)
         result = self.run_install(script, CI_INSTALL_TEST_STALL='1')
         self.assertEqual(result.returncode, 124, result.stderr)
-        self.assertEqual(self.calls(), ['update'])
+        self.assertEqual(self.calls(), ['update', 'update'])
 
     def test_network_steps_have_budgets_below_the_job_limit(self) -> None:
         self.assertEqual(self.job['timeout-minutes'], 120)
