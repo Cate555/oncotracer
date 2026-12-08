@@ -1,0 +1,510 @@
+benchmark,method,cell_type,true_positive,false_negative,false_positive,true_negative
+blood,BRM,Basophil,0,0,6,570
+blood,BRM,Eosinophil,0,0,4,572
+blood,BRM,Erythroid progenitor,0,0,132,444
+blood,BRM,HSC/MPP,0,0,1,575
+blood,BRM,Lymphoid progenitor,0,0,2,574
+blood,BRM,Megakaryocyte,0,0,2,574
+blood,BRM,Memory B cell,0,0,29,547
+blood,BRM,Memory CD4 T cell,0,0,63,513
+blood,BRM,Memory CD8 T cell,0,0,118,458
+blood,BRM,Monocyte,262,21,8,285
+blood,BRM,Myeloid progenitor,0,0,1,575
+blood,BRM,NK cell,268,20,26,262
+blood,BRM,Naive B cell,268,12,12,284
+blood,BRM,Naive CD4 T cell,227,45,42,262
+blood,BRM,Naive CD8 T cell,249,40,30,257
+blood,BRM,Neutrophil,0,0,7,569
+blood,BRM,Regulatory T cell,0,0,38,538
+blood,BRM_NN_hybrid,Basophil,0,0,0,576
+blood,BRM_NN_hybrid,Eosinophil,0,0,0,576
+blood,BRM_NN_hybrid,Erythroid progenitor,0,0,0,576
+blood,BRM_NN_hybrid,HSC/MPP,0,0,1,575
+blood,BRM_NN_hybrid,Lymphoid progenitor,0,0,2,574
+blood,BRM_NN_hybrid,Megakaryocyte,0,0,5,571
+blood,BRM_NN_hybrid,Memory B cell,0,0,20,556
+blood,BRM_NN_hybrid,Memory CD4 T cell,0,0,4,572
+blood,BRM_NN_hybrid,Memory CD8 T cell,0,0,32,544
+blood,BRM_NN_hybrid,Monocyte,260,23,7,286
+blood,BRM_NN_hybrid,Myeloid progenitor,0,0,3,573
+blood,BRM_NN_hybrid,NK cell,266,22,28,260
+blood,BRM_NN_hybrid,Naive B cell,253,27,7,289
+blood,BRM_NN_hybrid,Naive CD4 T cell,219,53,30,274
+blood,BRM_NN_hybrid,Naive CD8 T cell,246,43,24,263
+blood,BRM_NN_hybrid,Neutrophil,0,0,31,545
+blood,BRM_NN_hybrid,Regulatory T cell,0,0,36,540
+blood,NNLS_incumbent,Basophil,0,0,224,352
+blood,NNLS_incumbent,Eosinophil,0,0,236,340
+blood,NNLS_incumbent,Erythroid progenitor,0,0,2,574
+blood,NNLS_incumbent,HSC/MPP,0,0,5,571
+blood,NNLS_incumbent,Lymphoid progenitor,0,0,3,573
+blood,NNLS_incumbent,Megakaryocyte,0,0,0,576
+blood,NNLS_incumbent,Memory B cell,0,0,5,571
+blood,NNLS_incumbent,Memory CD4 T cell,0,0,0,576
+blood,NNLS_incumbent,Memory CD8 T cell,0,0,16,560
+blood,NNLS_incumbent,Monocyte,204,79,0,293
+blood,NNLS_incumbent,Myeloid progenitor,0,0,0,576
+blood,NNLS_incumbent,NK cell,184,104,2,286
+blood,NNLS_incumbent,Naive B cell,280,0,183,113
+blood,NNLS_incumbent,Naive CD4 T cell,190,82,46,258
+blood,NNLS_incumbent,Naive CD8 T cell,196,93,8,279
+blood,NNLS_incumbent,Neutrophil,0,0,0,576
+blood,NNLS_incumbent,Regulatory T cell,0,0,459,117
+blood,NNLS_platform_offset,Basophil,0,0,22,554
+blood,NNLS_platform_offset,Eosinophil,0,0,25,551
+blood,NNLS_platform_offset,Erythroid progenitor,0,0,10,566
+blood,NNLS_platform_offset,HSC/MPP,0,0,7,569
+blood,NNLS_platform_offset,Lymphoid progenitor,0,0,7,569
+blood,NNLS_platform_offset,Megakaryocyte,0,0,6,570
+blood,NNLS_platform_offset,Memory B cell,0,0,28,548
+blood,NNLS_platform_offset,Memory CD4 T cell,0,0,6,570
+blood,NNLS_platform_offset,Memory CD8 T cell,0,0,80,496
+blood,NNLS_platform_offset,Monocyte,243,40,2,291
+blood,NNLS_platform_offset,Myeloid progenitor,0,0,3,573
+blood,NNLS_platform_offset,NK cell,265,23,10,278
+blood,NNLS_platform_offset,Naive B cell,269,11,20,276
+blood,NNLS_platform_offset,Naive CD4 T cell,223,49,27,277
+blood,NNLS_platform_offset,Naive CD8 T cell,256,33,40,247
+blood,NNLS_platform_offset,Neutrophil,0,0,26,550
+blood,NNLS_platform_offset,Regulatory T cell,0,0,91,485
+blood,NNLS_reproducible,Basophil,0,0,22,554
+blood,NNLS_reproducible,Eosinophil,0,0,23,553
+blood,NNLS_reproducible,Erythroid progenitor,0,0,9,567
+blood,NNLS_reproducible,HSC/MPP,0,0,5,571
+blood,NNLS_reproducible,Lymphoid progenitor,0,0,8,568
+blood,NNLS_reproducible,Megakaryocyte,0,0,6,570
+blood,NNLS_reproducible,Memory B cell,0,0,30,546
+blood,NNLS_reproducible,Memory CD4 T cell,0,0,7,569
+blood,NNLS_reproducible,Memory CD8 T cell,0,0,73,503
+blood,NNLS_reproducible,Monocyte,243,40,2,291
+blood,NNLS_reproducible,Myeloid progenitor,0,0,4,572
+blood,NNLS_reproducible,NK cell,265,23,11,277
+blood,NNLS_reproducible,Naive B cell,268,12,15,281
+blood,NNLS_reproducible,Naive CD4 T cell,220,52,27,277
+blood,NNLS_reproducible,Naive CD8 T cell,253,36,36,251
+blood,NNLS_reproducible,Neutrophil,0,0,22,554
+blood,NNLS_reproducible,Regulatory T cell,0,0,82,494
+blood,NNLS_same_pool,Basophil,0,0,118,458
+blood,NNLS_same_pool,Eosinophil,0,0,201,375
+blood,NNLS_same_pool,Erythroid progenitor,0,0,1,575
+blood,NNLS_same_pool,HSC/MPP,0,0,4,572
+blood,NNLS_same_pool,Lymphoid progenitor,0,0,2,574
+blood,NNLS_same_pool,Megakaryocyte,0,0,1,575
+blood,NNLS_same_pool,Memory B cell,0,0,4,572
+blood,NNLS_same_pool,Memory CD4 T cell,0,0,0,576
+blood,NNLS_same_pool,Memory CD8 T cell,0,0,22,554
+blood,NNLS_same_pool,Monocyte,218,65,0,293
+blood,NNLS_same_pool,Myeloid progenitor,0,0,0,576
+blood,NNLS_same_pool,NK cell,208,80,3,285
+blood,NNLS_same_pool,Naive B cell,276,4,106,190
+blood,NNLS_same_pool,Naive CD4 T cell,185,87,23,281
+blood,NNLS_same_pool,Naive CD8 T cell,236,53,25,262
+blood,NNLS_same_pool,Neutrophil,0,0,0,576
+blood,NNLS_same_pool,Regulatory T cell,0,0,369,207
+blood,adult_bulk_vae,Basophil,0,0,0,576
+blood,adult_bulk_vae,Eosinophil,0,0,0,576
+blood,adult_bulk_vae,Erythroid progenitor,0,0,1,575
+blood,adult_bulk_vae,HSC/MPP,0,0,6,570
+blood,adult_bulk_vae,Lymphoid progenitor,0,0,4,572
+blood,adult_bulk_vae,Megakaryocyte,0,0,0,576
+blood,adult_bulk_vae,Memory B cell,0,0,6,570
+blood,adult_bulk_vae,Memory CD4 T cell,0,0,2,574
+blood,adult_bulk_vae,Memory CD8 T cell,0,0,29,547
+blood,adult_bulk_vae,Monocyte,228,55,1,292
+blood,adult_bulk_vae,Myeloid progenitor,0,0,2,574
+blood,adult_bulk_vae,NK cell,239,49,3,285
+blood,adult_bulk_vae,Naive B cell,253,27,9,287
+blood,adult_bulk_vae,Naive CD4 T cell,204,68,13,291
+blood,adult_bulk_vae,Naive CD8 T cell,243,46,28,259
+blood,adult_bulk_vae,Neutrophil,0,0,18,558
+blood,adult_bulk_vae,Regulatory T cell,0,0,62,514
+blood,balanced_consensus,Basophil,0,0,2,574
+blood,balanced_consensus,Eosinophil,0,0,4,572
+blood,balanced_consensus,Erythroid progenitor,0,0,1,575
+blood,balanced_consensus,HSC/MPP,0,0,2,574
+blood,balanced_consensus,Lymphoid progenitor,0,0,3,573
+blood,balanced_consensus,Megakaryocyte,0,0,0,576
+blood,balanced_consensus,Memory B cell,0,0,13,563
+blood,balanced_consensus,Memory CD4 T cell,0,0,12,564
+blood,balanced_consensus,Memory CD8 T cell,0,0,60,516
+blood,balanced_consensus,Monocyte,238,45,1,292
+blood,balanced_consensus,Myeloid progenitor,0,0,0,576
+blood,balanced_consensus,NK cell,256,32,4,284
+blood,balanced_consensus,Naive B cell,267,13,8,288
+blood,balanced_consensus,Naive CD4 T cell,225,47,25,279
+blood,balanced_consensus,Naive CD8 T cell,252,37,33,254
+blood,balanced_consensus,Neutrophil,0,0,12,564
+blood,balanced_consensus,Regulatory T cell,0,0,44,532
+blood,bulk_vae,Basophil,0,0,0,576
+blood,bulk_vae,Eosinophil,0,0,0,576
+blood,bulk_vae,Erythroid progenitor,0,0,1,575
+blood,bulk_vae,HSC/MPP,0,0,5,571
+blood,bulk_vae,Lymphoid progenitor,0,0,4,572
+blood,bulk_vae,Megakaryocyte,0,0,0,576
+blood,bulk_vae,Memory B cell,0,0,6,570
+blood,bulk_vae,Memory CD4 T cell,0,0,2,574
+blood,bulk_vae,Memory CD8 T cell,0,0,30,546
+blood,bulk_vae,Monocyte,229,54,1,292
+blood,bulk_vae,Myeloid progenitor,0,0,2,574
+blood,bulk_vae,NK cell,238,50,3,285
+blood,bulk_vae,Naive B cell,253,27,9,287
+blood,bulk_vae,Naive CD4 T cell,203,69,12,292
+blood,bulk_vae,Naive CD8 T cell,243,46,28,259
+blood,bulk_vae,Neutrophil,0,0,18,558
+blood,bulk_vae,Regulatory T cell,0,0,61,515
+blood,encoder_BRM_consensus,Basophil,0,0,2,574
+blood,encoder_BRM_consensus,Eosinophil,0,0,3,573
+blood,encoder_BRM_consensus,Erythroid progenitor,0,0,35,541
+blood,encoder_BRM_consensus,HSC/MPP,0,0,1,575
+blood,encoder_BRM_consensus,Lymphoid progenitor,0,0,2,574
+blood,encoder_BRM_consensus,Megakaryocyte,0,0,2,574
+blood,encoder_BRM_consensus,Memory B cell,0,0,17,559
+blood,encoder_BRM_consensus,Memory CD4 T cell,0,0,37,539
+blood,encoder_BRM_consensus,Memory CD8 T cell,0,0,86,490
+blood,encoder_BRM_consensus,Monocyte,242,41,1,292
+blood,encoder_BRM_consensus,Myeloid progenitor,0,0,0,576
+blood,encoder_BRM_consensus,NK cell,255,33,12,276
+blood,encoder_BRM_consensus,Naive B cell,264,16,8,288
+blood,encoder_BRM_consensus,Naive CD4 T cell,217,55,32,272
+blood,encoder_BRM_consensus,Naive CD8 T cell,250,39,38,249
+blood,encoder_BRM_consensus,Neutrophil,0,0,11,565
+blood,encoder_BRM_consensus,Regulatory T cell,0,0,39,537
+blood,encoder_decoder,Basophil,0,0,7,569
+blood,encoder_decoder,Eosinophil,0,0,7,569
+blood,encoder_decoder,Erythroid progenitor,0,0,2,574
+blood,encoder_decoder,HSC/MPP,0,0,13,563
+blood,encoder_decoder,Lymphoid progenitor,0,0,19,557
+blood,encoder_decoder,Megakaryocyte,0,0,7,569
+blood,encoder_decoder,Memory B cell,0,0,52,524
+blood,encoder_decoder,Memory CD4 T cell,0,0,20,556
+blood,encoder_decoder,Memory CD8 T cell,0,0,39,537
+blood,encoder_decoder,Monocyte,164,119,0,293
+blood,encoder_decoder,Myeloid progenitor,0,0,3,573
+blood,encoder_decoder,NK cell,206,82,4,284
+blood,encoder_decoder,Naive B cell,237,43,12,284
+blood,encoder_decoder,Naive CD4 T cell,169,103,29,275
+blood,encoder_decoder,Naive CD8 T cell,233,56,54,233
+blood,encoder_decoder,Neutrophil,0,0,52,524
+blood,encoder_decoder,Regulatory T cell,0,0,70,506
+blood,encoder_decoder_selected_NNLS,Basophil,0,0,22,554
+blood,encoder_decoder_selected_NNLS,Eosinophil,0,0,23,553
+blood,encoder_decoder_selected_NNLS,Erythroid progenitor,0,0,9,567
+blood,encoder_decoder_selected_NNLS,HSC/MPP,0,0,5,571
+blood,encoder_decoder_selected_NNLS,Lymphoid progenitor,0,0,8,568
+blood,encoder_decoder_selected_NNLS,Megakaryocyte,0,0,6,570
+blood,encoder_decoder_selected_NNLS,Memory B cell,0,0,30,546
+blood,encoder_decoder_selected_NNLS,Memory CD4 T cell,0,0,7,569
+blood,encoder_decoder_selected_NNLS,Memory CD8 T cell,0,0,73,503
+blood,encoder_decoder_selected_NNLS,Monocyte,243,40,2,291
+blood,encoder_decoder_selected_NNLS,Myeloid progenitor,0,0,4,572
+blood,encoder_decoder_selected_NNLS,NK cell,265,23,11,277
+blood,encoder_decoder_selected_NNLS,Naive B cell,268,12,15,281
+blood,encoder_decoder_selected_NNLS,Naive CD4 T cell,220,52,27,277
+blood,encoder_decoder_selected_NNLS,Naive CD8 T cell,253,36,36,251
+blood,encoder_decoder_selected_NNLS,Neutrophil,0,0,22,554
+blood,encoder_decoder_selected_NNLS,Regulatory T cell,0,0,82,494
+blood,encoder_decoder_targeted,Basophil,0,0,9,567
+blood,encoder_decoder_targeted,Eosinophil,0,0,10,566
+blood,encoder_decoder_targeted,Erythroid progenitor,0,0,9,567
+blood,encoder_decoder_targeted,HSC/MPP,0,0,28,548
+blood,encoder_decoder_targeted,Lymphoid progenitor,0,0,23,553
+blood,encoder_decoder_targeted,Megakaryocyte,0,0,6,570
+blood,encoder_decoder_targeted,Memory B cell,0,0,38,538
+blood,encoder_decoder_targeted,Memory CD4 T cell,0,0,66,510
+blood,encoder_decoder_targeted,Memory CD8 T cell,0,0,44,532
+blood,encoder_decoder_targeted,Monocyte,173,110,0,293
+blood,encoder_decoder_targeted,Myeloid progenitor,0,0,12,564
+blood,encoder_decoder_targeted,NK cell,183,105,0,288
+blood,encoder_decoder_targeted,Naive B cell,207,73,7,289
+blood,encoder_decoder_targeted,Naive CD4 T cell,200,72,63,241
+blood,encoder_decoder_targeted,Naive CD8 T cell,228,61,54,233
+blood,encoder_decoder_targeted,Neutrophil,0,0,48,528
+blood,encoder_decoder_targeted,Regulatory T cell,0,0,58,518
+blood,shrunk_consensus,Basophil,0,0,2,574
+blood,shrunk_consensus,Eosinophil,0,0,3,573
+blood,shrunk_consensus,Erythroid progenitor,0,0,10,566
+blood,shrunk_consensus,HSC/MPP,0,0,2,574
+blood,shrunk_consensus,Lymphoid progenitor,0,0,2,574
+blood,shrunk_consensus,Megakaryocyte,0,0,0,576
+blood,shrunk_consensus,Memory B cell,0,0,12,564
+blood,shrunk_consensus,Memory CD4 T cell,0,0,19,557
+blood,shrunk_consensus,Memory CD8 T cell,0,0,71,505
+blood,shrunk_consensus,Monocyte,241,42,1,292
+blood,shrunk_consensus,Myeloid progenitor,0,0,0,576
+blood,shrunk_consensus,NK cell,256,32,6,282
+blood,shrunk_consensus,Naive B cell,266,14,10,286
+blood,shrunk_consensus,Naive CD4 T cell,222,50,25,279
+blood,shrunk_consensus,Naive CD8 T cell,253,36,33,254
+blood,shrunk_consensus,Neutrophil,0,0,11,565
+blood,shrunk_consensus,Regulatory T cell,0,0,43,533
+blood,upstream_methylvi,Basophil,0,0,0,576
+blood,upstream_methylvi,Eosinophil,0,0,0,576
+blood,upstream_methylvi,Erythroid progenitor,0,0,359,217
+blood,upstream_methylvi,HSC/MPP,0,0,247,329
+blood,upstream_methylvi,Lymphoid progenitor,0,0,329,247
+blood,upstream_methylvi,Megakaryocyte,0,0,0,576
+blood,upstream_methylvi,Memory B cell,0,0,316,260
+blood,upstream_methylvi,Memory CD4 T cell,0,0,355,221
+blood,upstream_methylvi,Memory CD8 T cell,0,0,376,200
+blood,upstream_methylvi,Monocyte,198,85,34,259
+blood,upstream_methylvi,Myeloid progenitor,0,0,334,242
+blood,upstream_methylvi,NK cell,219,69,164,124
+blood,upstream_methylvi,Naive B cell,228,52,99,197
+blood,upstream_methylvi,Naive CD4 T cell,198,74,155,149
+blood,upstream_methylvi,Naive CD8 T cell,237,52,143,144
+blood,upstream_methylvi,Neutrophil,0,0,186,390
+blood,upstream_methylvi,Regulatory T cell,0,0,359,217
+blood,weighted_brm_nnls,Basophil,0,0,7,569
+blood,weighted_brm_nnls,Eosinophil,0,0,5,571
+blood,weighted_brm_nnls,Erythroid progenitor,0,0,68,508
+blood,weighted_brm_nnls,HSC/MPP,0,0,1,575
+blood,weighted_brm_nnls,Lymphoid progenitor,0,0,3,573
+blood,weighted_brm_nnls,Megakaryocyte,0,0,1,575
+blood,weighted_brm_nnls,Memory B cell,0,0,22,554
+blood,weighted_brm_nnls,Memory CD4 T cell,0,0,42,534
+blood,weighted_brm_nnls,Memory CD8 T cell,0,0,105,471
+blood,weighted_brm_nnls,Monocyte,258,25,8,285
+blood,weighted_brm_nnls,Myeloid progenitor,0,0,1,575
+blood,weighted_brm_nnls,NK cell,268,20,19,269
+blood,weighted_brm_nnls,Naive B cell,268,12,11,285
+blood,weighted_brm_nnls,Naive CD4 T cell,229,43,36,268
+blood,weighted_brm_nnls,Naive CD8 T cell,249,40,28,259
+blood,weighted_brm_nnls,Neutrophil,0,0,8,568
+blood,weighted_brm_nnls,Regulatory T cell,0,0,45,531
+blood,weighted_brm_nnls_vae,Basophil,0,0,1,575
+blood,weighted_brm_nnls_vae,Eosinophil,0,0,1,575
+blood,weighted_brm_nnls_vae,Erythroid progenitor,0,0,29,547
+blood,weighted_brm_nnls_vae,HSC/MPP,0,0,1,575
+blood,weighted_brm_nnls_vae,Lymphoid progenitor,0,0,2,574
+blood,weighted_brm_nnls_vae,Megakaryocyte,0,0,0,576
+blood,weighted_brm_nnls_vae,Memory B cell,0,0,8,568
+blood,weighted_brm_nnls_vae,Memory CD4 T cell,0,0,27,549
+blood,weighted_brm_nnls_vae,Memory CD8 T cell,0,0,84,492
+blood,weighted_brm_nnls_vae,Monocyte,250,33,3,290
+blood,weighted_brm_nnls_vae,Myeloid progenitor,0,0,0,576
+blood,weighted_brm_nnls_vae,NK cell,262,26,13,275
+blood,weighted_brm_nnls_vae,Naive B cell,267,13,9,287
+blood,weighted_brm_nnls_vae,Naive CD4 T cell,221,51,30,274
+blood,weighted_brm_nnls_vae,Naive CD8 T cell,248,41,27,260
+blood,weighted_brm_nnls_vae,Neutrophil,0,0,7,569
+blood,weighted_brm_nnls_vae,Regulatory T cell,0,0,40,536
+blood,weighted_brm_vae,Basophil,0,0,1,575
+blood,weighted_brm_vae,Eosinophil,0,0,1,575
+blood,weighted_brm_vae,Erythroid progenitor,0,0,37,539
+blood,weighted_brm_vae,HSC/MPP,0,0,1,575
+blood,weighted_brm_vae,Lymphoid progenitor,0,0,2,574
+blood,weighted_brm_vae,Megakaryocyte,0,0,0,576
+blood,weighted_brm_vae,Memory B cell,0,0,8,568
+blood,weighted_brm_vae,Memory CD4 T cell,0,0,29,547
+blood,weighted_brm_vae,Memory CD8 T cell,0,0,84,492
+blood,weighted_brm_vae,Monocyte,251,32,3,290
+blood,weighted_brm_vae,Myeloid progenitor,0,0,0,576
+blood,weighted_brm_vae,NK cell,260,28,14,274
+blood,weighted_brm_vae,Naive B cell,267,13,9,287
+blood,weighted_brm_vae,Naive CD4 T cell,222,50,28,276
+blood,weighted_brm_vae,Naive CD8 T cell,247,42,27,260
+blood,weighted_brm_vae,Neutrophil,0,0,6,570
+blood,weighted_brm_vae,Regulatory T cell,0,0,40,536
+blood,weighted_consensus,Basophil,0,0,2,574
+blood,weighted_consensus,Eosinophil,0,0,2,574
+blood,weighted_consensus,Erythroid progenitor,0,0,22,554
+blood,weighted_consensus,HSC/MPP,0,0,1,575
+blood,weighted_consensus,Lymphoid progenitor,0,0,2,574
+blood,weighted_consensus,Megakaryocyte,0,0,0,576
+blood,weighted_consensus,Memory B cell,0,0,11,565
+blood,weighted_consensus,Memory CD4 T cell,0,0,32,544
+blood,weighted_consensus,Memory CD8 T cell,0,0,78,498
+blood,weighted_consensus,Monocyte,244,39,2,291
+blood,weighted_consensus,Myeloid progenitor,0,0,0,576
+blood,weighted_consensus,NK cell,259,29,9,279
+blood,weighted_consensus,Naive B cell,264,16,9,287
+blood,weighted_consensus,Naive CD4 T cell,220,52,29,275
+blood,weighted_consensus,Naive CD8 T cell,251,38,33,254
+blood,weighted_consensus,Neutrophil,0,0,9,567
+blood,weighted_consensus,Regulatory T cell,0,0,43,533
+blood,weighted_ed_brm_nnls,Basophil,0,0,2,574
+blood,weighted_ed_brm_nnls,Eosinophil,0,0,3,573
+blood,weighted_ed_brm_nnls,Erythroid progenitor,0,0,26,550
+blood,weighted_ed_brm_nnls,HSC/MPP,0,0,1,575
+blood,weighted_ed_brm_nnls,Lymphoid progenitor,0,0,2,574
+blood,weighted_ed_brm_nnls,Megakaryocyte,0,0,1,575
+blood,weighted_ed_brm_nnls,Memory B cell,0,0,16,560
+blood,weighted_ed_brm_nnls,Memory CD4 T cell,0,0,33,543
+blood,weighted_ed_brm_nnls,Memory CD8 T cell,0,0,81,495
+blood,weighted_ed_brm_nnls,Monocyte,242,41,1,292
+blood,weighted_ed_brm_nnls,Myeloid progenitor,0,0,0,576
+blood,weighted_ed_brm_nnls,NK cell,258,30,10,278
+blood,weighted_ed_brm_nnls,Naive B cell,265,15,9,287
+blood,weighted_ed_brm_nnls,Naive CD4 T cell,220,52,30,274
+blood,weighted_ed_brm_nnls,Naive CD8 T cell,252,37,38,249
+blood,weighted_ed_brm_nnls,Neutrophil,0,0,11,565
+blood,weighted_ed_brm_nnls,Regulatory T cell,0,0,43,533
+blood,weighted_ed_brm_vae,Basophil,0,0,2,574
+blood,weighted_ed_brm_vae,Eosinophil,0,0,2,574
+blood,weighted_ed_brm_vae,Erythroid progenitor,0,0,25,551
+blood,weighted_ed_brm_vae,HSC/MPP,0,0,1,575
+blood,weighted_ed_brm_vae,Lymphoid progenitor,0,0,2,574
+blood,weighted_ed_brm_vae,Megakaryocyte,0,0,0,576
+blood,weighted_ed_brm_vae,Memory B cell,0,0,11,565
+blood,weighted_ed_brm_vae,Memory CD4 T cell,0,0,33,543
+blood,weighted_ed_brm_vae,Memory CD8 T cell,0,0,79,497
+blood,weighted_ed_brm_vae,Monocyte,244,39,1,292
+blood,weighted_ed_brm_vae,Myeloid progenitor,0,0,0,576
+blood,weighted_ed_brm_vae,NK cell,259,29,9,279
+blood,weighted_ed_brm_vae,Naive B cell,265,15,9,287
+blood,weighted_ed_brm_vae,Naive CD4 T cell,218,54,29,275
+blood,weighted_ed_brm_vae,Naive CD8 T cell,249,40,33,254
+blood,weighted_ed_brm_vae,Neutrophil,0,0,9,567
+blood,weighted_ed_brm_vae,Regulatory T cell,0,0,43,533
+blood,weighted_pair,Basophil,0,0,2,574
+blood,weighted_pair,Eosinophil,0,0,3,573
+blood,weighted_pair,Erythroid progenitor,0,0,42,534
+blood,weighted_pair,HSC/MPP,0,0,1,575
+blood,weighted_pair,Lymphoid progenitor,0,0,2,574
+blood,weighted_pair,Megakaryocyte,0,0,1,575
+blood,weighted_pair,Memory B cell,0,0,18,558
+blood,weighted_pair,Memory CD4 T cell,0,0,37,539
+blood,weighted_pair,Memory CD8 T cell,0,0,86,490
+blood,weighted_pair,Monocyte,242,41,1,292
+blood,weighted_pair,Myeloid progenitor,0,0,0,576
+blood,weighted_pair,NK cell,255,33,16,272
+blood,weighted_pair,Naive B cell,265,15,8,288
+blood,weighted_pair,Naive CD4 T cell,217,55,33,271
+blood,weighted_pair,Naive CD8 T cell,250,39,39,248
+blood,weighted_pair,Neutrophil,0,0,10,566
+blood,weighted_pair,Regulatory T cell,0,0,39,537
+tian,NNLS_depth,Astro,235,9,7,509
+tian,NNLS_depth,Endo,242,12,8,498
+tian,NNLS_depth,Exc,246,4,8,502
+tian,NNLS_depth,Inh,238,13,12,497
+tian,NNLS_depth,Micro,250,5,6,499
+tian,NNLS_depth,OPC,240,8,7,505
+tian,NNLS_depth,Oligo,245,7,14,494
+tian,NNLS_uniform,Astro,235,9,7,509
+tian,NNLS_uniform,Endo,242,12,8,498
+tian,NNLS_uniform,Exc,247,3,7,503
+tian,NNLS_uniform,Inh,237,14,12,497
+tian,NNLS_uniform,Micro,250,5,7,498
+tian,NNLS_uniform,OPC,241,7,8,504
+tian,NNLS_uniform,Oligo,245,7,13,495
+tian,QP_simplex,Astro,234,10,7,509
+tian,QP_simplex,Endo,241,13,8,498
+tian,QP_simplex,Exc,247,3,2,508
+tian,QP_simplex,Inh,240,11,15,494
+tian,QP_simplex,Micro,250,5,6,499
+tian,QP_simplex,OPC,240,8,7,505
+tian,QP_simplex,Oligo,246,6,11,497
+zhou,NNLS_depth,c0-b16,199,22,86,3221
+zhou,NNLS_depth,c10-b0,159,57,133,3179
+zhou,NNLS_depth,c10-b1,173,58,133,3164
+zhou,NNLS_depth,c10-b10,198,32,135,3163
+zhou,NNLS_depth,c10-b11,183,31,114,3200
+zhou,NNLS_depth,c10-b12,188,31,124,3185
+zhou,NNLS_depth,c10-b13,203,25,143,3157
+zhou,NNLS_depth,c10-b2,174,49,118,3187
+zhou,NNLS_depth,c10-b3,184,40,117,3187
+zhou,NNLS_depth,c10-b4,171,60,130,3167
+zhou,NNLS_depth,c10-b5,172,52,133,3171
+zhou,NNLS_depth,c10-b6,179,49,128,3172
+zhou,NNLS_depth,c10-b7,181,39,154,3154
+zhou,NNLS_depth,c10-b8,181,45,124,3178
+zhou,NNLS_depth,c10-b9,193,29,118,3188
+zhou,NNLS_depth,c12-b7,199,24,78,3227
+zhou,NNLS_depth,c14-b0,162,58,128,3180
+zhou,NNLS_depth,c14-b1,153,71,117,3187
+zhou,NNLS_depth,c14-b2,195,27,110,3196
+zhou,NNLS_depth,c14-b3,163,48,119,3198
+zhou,NNLS_depth,c14-b4,209,21,105,3193
+zhou,NNLS_depth,c16-b0,187,42,90,3209
+zhou,NNLS_depth,c16-b1,170,58,82,3218
+zhou,NNLS_depth,c16-b10,192,36,87,3213
+zhou,NNLS_depth,c16-b11,175,41,118,3194
+zhou,NNLS_depth,c16-b12,192,31,93,3212
+zhou,NNLS_depth,c16-b13,183,42,103,3200
+zhou,NNLS_depth,c16-b2,163,60,101,3204
+zhou,NNLS_depth,c16-b3,186,38,100,3204
+zhou,NNLS_depth,c16-b4,168,58,84,3218
+zhou,NNLS_depth,c16-b5,178,45,91,3214
+zhou,NNLS_depth,c16-b6,183,47,107,3191
+zhou,NNLS_depth,c16-b7,187,41,97,3203
+zhou,NNLS_depth,c16-b8,193,32,98,3205
+zhou,NNLS_depth,c16-b9,175,42,93,3218
+zhou,NNLS_depth,c19-b3,186,33,81,3228
+zhou,NNLS_depth,c3-b13,194,25,77,3232
+zhou,NNLS_depth,c31-b0,194,25,81,3228
+zhou,NNLS_uniform,c0-b16,198,23,93,3214
+zhou,NNLS_uniform,c10-b0,155,61,130,3182
+zhou,NNLS_uniform,c10-b1,172,59,144,3153
+zhou,NNLS_uniform,c10-b10,195,35,142,3156
+zhou,NNLS_uniform,c10-b11,183,31,118,3196
+zhou,NNLS_uniform,c10-b12,192,27,130,3179
+zhou,NNLS_uniform,c10-b13,204,24,143,3157
+zhou,NNLS_uniform,c10-b2,174,49,114,3191
+zhou,NNLS_uniform,c10-b3,182,42,119,3185
+zhou,NNLS_uniform,c10-b4,170,61,134,3163
+zhou,NNLS_uniform,c10-b5,170,54,140,3164
+zhou,NNLS_uniform,c10-b6,179,49,130,3170
+zhou,NNLS_uniform,c10-b7,180,40,161,3147
+zhou,NNLS_uniform,c10-b8,180,46,130,3172
+zhou,NNLS_uniform,c10-b9,191,31,123,3183
+zhou,NNLS_uniform,c12-b7,197,26,85,3220
+zhou,NNLS_uniform,c14-b0,165,55,132,3176
+zhou,NNLS_uniform,c14-b1,155,69,115,3189
+zhou,NNLS_uniform,c14-b2,194,28,108,3198
+zhou,NNLS_uniform,c14-b3,166,45,120,3197
+zhou,NNLS_uniform,c14-b4,209,21,104,3194
+zhou,NNLS_uniform,c16-b0,187,42,91,3208
+zhou,NNLS_uniform,c16-b1,170,58,95,3205
+zhou,NNLS_uniform,c16-b10,191,37,86,3214
+zhou,NNLS_uniform,c16-b11,176,40,122,3190
+zhou,NNLS_uniform,c16-b12,191,32,96,3209
+zhou,NNLS_uniform,c16-b13,178,47,100,3203
+zhou,NNLS_uniform,c16-b2,162,61,112,3193
+zhou,NNLS_uniform,c16-b3,184,40,106,3198
+zhou,NNLS_uniform,c16-b4,167,59,83,3219
+zhou,NNLS_uniform,c16-b5,178,45,94,3211
+zhou,NNLS_uniform,c16-b6,182,48,109,3189
+zhou,NNLS_uniform,c16-b7,186,42,106,3194
+zhou,NNLS_uniform,c16-b8,188,37,103,3200
+zhou,NNLS_uniform,c16-b9,174,43,96,3215
+zhou,NNLS_uniform,c19-b3,187,32,86,3223
+zhou,NNLS_uniform,c3-b13,194,25,85,3224
+zhou,NNLS_uniform,c31-b0,190,29,89,3220
+zhou,QP_simplex,c0-b16,197,24,60,3247
+zhou,QP_simplex,c10-b0,159,57,116,3196
+zhou,QP_simplex,c10-b1,172,59,127,3170
+zhou,QP_simplex,c10-b10,199,31,115,3183
+zhou,QP_simplex,c10-b11,184,30,119,3195
+zhou,QP_simplex,c10-b12,188,31,116,3193
+zhou,QP_simplex,c10-b13,202,26,126,3174
+zhou,QP_simplex,c10-b2,175,48,105,3200
+zhou,QP_simplex,c10-b3,181,43,107,3197
+zhou,QP_simplex,c10-b4,171,60,125,3172
+zhou,QP_simplex,c10-b5,170,54,128,3176
+zhou,QP_simplex,c10-b6,182,46,125,3175
+zhou,QP_simplex,c10-b7,182,38,149,3159
+zhou,QP_simplex,c10-b8,181,45,131,3171
+zhou,QP_simplex,c10-b9,193,29,100,3206
+zhou,QP_simplex,c12-b7,199,24,70,3235
+zhou,QP_simplex,c14-b0,165,55,101,3207
+zhou,QP_simplex,c14-b1,154,70,107,3197
+zhou,QP_simplex,c14-b2,195,27,90,3216
+zhou,QP_simplex,c14-b3,166,45,119,3198
+zhou,QP_simplex,c14-b4,207,23,83,3215
+zhou,QP_simplex,c16-b0,188,41,89,3210
+zhou,QP_simplex,c16-b1,173,55,97,3203
+zhou,QP_simplex,c16-b10,197,31,98,3202
+zhou,QP_simplex,c16-b11,175,41,117,3195
+zhou,QP_simplex,c16-b12,192,31,92,3213
+zhou,QP_simplex,c16-b13,184,41,104,3199
+zhou,QP_simplex,c16-b2,166,57,115,3190
+zhou,QP_simplex,c16-b3,186,38,105,3199
+zhou,QP_simplex,c16-b4,168,58,90,3212
+zhou,QP_simplex,c16-b5,181,42,112,3193
+zhou,QP_simplex,c16-b6,182,48,101,3197
+zhou,QP_simplex,c16-b7,189,39,104,3196
+zhou,QP_simplex,c16-b8,193,32,94,3209
+zhou,QP_simplex,c16-b9,175,42,98,3213
+zhou,QP_simplex,c19-b3,188,31,80,3229
+zhou,QP_simplex,c3-b13,192,27,63,3246
+zhou,QP_simplex,c31-b0,193,26,81,3228

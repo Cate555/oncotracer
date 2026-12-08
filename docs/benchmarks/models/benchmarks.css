@@ -1,0 +1,36 @@
+.bm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.7rem), 1fr));
+  gap: .65rem;
+  margin: 1rem 0 1.35rem;
+}
+.bm-panel { min-width: 0; }
+.md-typeset .bm-panel h3 { margin: 0 0 .12rem; font-size: .9rem; font-weight: 700; }
+.md-typeset .bm-meta, .md-typeset .bm-stats { margin: 0 0 .5rem; font-size: .69rem; }
+.bm-picker { display: block; margin: .5rem 0; font-weight: 600; font-size: .68rem; }
+.bm-picker select {
+  display: block; width: 100%; min-height: 2rem; margin: .18rem 0 .55rem;
+  padding: .2rem .22rem; font: inherit; color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--light);
+  border-radius: .15rem;
+}
+.bm-picker select:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
+.md-typeset .bm-options details { margin: .3rem 0; padding: .2rem; }
+.bm-enhanced details > summary { display: none; }
+.md-typeset .bm-enhanced details { margin: 0; padding: 0; border: 0; box-shadow: none; }
+.bm-enhanced details[hidden] { display: none; }
+.bm-matrix { width: 100%; table-layout: fixed; border-collapse: collapse; margin: .35rem 0 .5rem; }
+.bm-matrix th, .bm-matrix td { padding: .22rem .12rem; text-align: center; line-height: 1.28; }
+.bm-matrix th { font-size: .61rem; font-weight: 600; }
+.bm-matrix th:first-child { width: 29%; text-align: left; }
+.bm-matrix td { border: 2px solid var(--md-default-bg-color); }
+.bm-matrix strong, .bm-matrix small { display: block; font-variant-numeric: tabular-nums; }
+.bm-matrix strong { font-size: .84rem; }
+.bm-matrix small { font-size: .62rem; }
+.bm-tone-0 { background: #eef5f2; color: #142b2c; }
+.bm-tone-1 { background: #d8eee5; color: #142b2c; }
+.bm-tone-2 { background: #a9dbcf; color: #142b2c; }
+.bm-tone-3 { background: #66bcaf; color: #102526; }
+.bm-tone-4 { background: #227675; color: #fff; }
+.bm-tone-5 { background: #164e5a; color: #fff; }
+.bm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

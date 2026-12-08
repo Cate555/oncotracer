@@ -1,0 +1,49 @@
+method,recorded_group,predicted_group,donors
+cnv_chromosomes,ALL,ALL,0
+cnv_chromosomes,ALL,AML,3
+cnv_chromosomes,ALL,Control,3
+cnv_chromosomes,ALL,No call,0
+cnv_chromosomes,AML,ALL,0
+cnv_chromosomes,AML,AML,1
+cnv_chromosomes,AML,Control,1
+cnv_chromosomes,AML,No call,0
+cnv_chromosomes,Control,ALL,0
+cnv_chromosomes,Control,AML,1
+cnv_chromosomes,Control,Control,6
+cnv_chromosomes,Control,No call,0
+native_sbs6,ALL,ALL,3
+native_sbs6,ALL,AML,3
+native_sbs6,ALL,Control,0
+native_sbs6,ALL,No call,0
+native_sbs6,AML,ALL,2
+native_sbs6,AML,AML,0
+native_sbs6,AML,Control,0
+native_sbs6,AML,No call,0
+native_sbs6,Control,ALL,2
+native_sbs6,Control,AML,0
+native_sbs6,Control,Control,5
+native_sbs6,Control,No call,0
+methyl_eb50,ALL,ALL,4
+methyl_eb50,ALL,AML,1
+methyl_eb50,ALL,Control,1
+methyl_eb50,ALL,No call,0
+methyl_eb50,AML,ALL,1
+methyl_eb50,AML,AML,0
+methyl_eb50,AML,Control,1
+methyl_eb50,AML,No call,0
+methyl_eb50,Control,ALL,1
+methyl_eb50,Control,AML,0
+methyl_eb50,Control,Control,6
+methyl_eb50,Control,No call,0
+sequence_panel,ALL,ALL,0
+sequence_panel,ALL,AML,0
+sequence_panel,ALL,Control,0
+sequence_panel,ALL,No call,6
+sequence_panel,AML,ALL,0
+sequence_panel,AML,AML,0
+sequence_panel,AML,Control,0
+sequence_panel,AML,No call,2
+sequence_panel,Control,ALL,0
+sequence_panel,Control,AML,0
+sequence_panel,Control,Control,0
+sequence_panel,Control,No call,7
