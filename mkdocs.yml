@@ -8,6 +8,7 @@ edit_uri: edit/main/docs/
 
 extra_css:
   - stylesheets/oncotracer.css
+  - benchmarks/models/benchmarks.css
 
 extra_javascript:
   - javascripts/quickstart-video.js
@@ -57,6 +58,9 @@ nav:
       - Results Gallery: gallery.md
       - Models and Pathology: models_pathology.md
       - CNA Evidence and Uncertainty: cna_evidence_assessment.md
+  - Model benchmarks:
+      - Cell fractions and confusion matrices: benchmarks/models/index.md
+      - Clinical-group predictions: benchmarks/models/clinical.md
   - Reference:
       - Input preparation:
           - Copy Commands and Create Tables: command_basics.md
